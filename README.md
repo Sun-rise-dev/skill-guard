@@ -29,20 +29,20 @@ Recent supply-chain incidents have shown that a single `SKILL.md` can:
 Scan your current repository:
 
 ```bash
-npx skill-guard .
+npx github:Sun-rise-dev/skill-guard .
 ```
 
 Audit all global skills and MCP configs installed on your machine (`~/.agents`, `~/.claude`, `~/.cursor`, `~/.codex`, `~/.gemini`):
 
 ```bash
-npx skill-guard --global
+npx github:Sun-rise-dev/skill-guard --global
 ```
 
 Try it immediately on the built-in demo fixtures:
 
 ```bash
-npx skill-guard ./examples/risky-skill
-npx skill-guard ./examples/safe-skill
+npx github:Sun-rise-dev/skill-guard ./examples/risky-skill
+npx github:Sun-rise-dev/skill-guard ./examples/safe-skill
 ```
 
 ---
@@ -133,7 +133,7 @@ Create a `.skillguardrc.json` file in your project root to customize allowlists:
 
 ## GitHub Actions Integration
 
-Add `skill-guard` to your CI workflow to block risky skills or MCP changes in PRs:
+Add `skill-guard` to your CI workflow to block risky skills or MCP changes in PRs (using the built-in composite action):
 
 ```yaml
 name: Skill Security Audit
@@ -144,10 +144,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: Sun-rise-dev/skill-guard@main
         with:
-          node-version: '20'
-      - run: npx --yes skill-guard . --fail-on high --format github
+          path: '.'
+          fail-on: 'high'
+          format: 'github'
+```
+
+Or run directly via `npx`:
+
+```yaml
+      - run: npx --yes github:Sun-rise-dev/skill-guard . --fail-on high --format github
 ```
 
 ---

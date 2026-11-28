@@ -29,20 +29,42 @@
 扫描当前项目目录：
 
 ```bash
-npx skill-guard .
+npx github:Sun-rise-dev/skill-guard .
 ```
 
 一键体检本机所有全局已安装的技能与 MCP 配置（`~/.agents`、`~/.claude`、`~/.cursor`、`~/.codex`、`~/.gemini`）：
 
 ```bash
-npx skill-guard --global
+npx github:Sun-rise-dev/skill-guard --global
 ```
 
 使用内置 Demo 样本立即体验检测效果：
 
 ```bash
-npx skill-guard ./examples/risky-skill
-npx skill-guard ./examples/safe-skill
+npx github:Sun-rise-dev/skill-guard ./examples/risky-skill
+npx github:Sun-rise-dev/skill-guard ./examples/safe-skill
+```
+
+---
+
+## GitHub Actions 集成
+
+在仓库的 `.github/workflows/` 中直接引用 Action，即可在 PR 阶段自动拦截高危 Skill 或 MCP 变更：
+
+```yaml
+name: Skill Security Audit
+on: [pull_request]
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Sun-rise-dev/skill-guard@main
+        with:
+          path: '.'
+          fail-on: 'high'
+          format: 'github'
 ```
 
 ---

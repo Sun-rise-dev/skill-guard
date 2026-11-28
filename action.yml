@@ -21,4 +21,4 @@ runs:
   steps:
     - name: Run skill-guard
       shell: bash
-      run: npx --yes skill-guard "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}" --format "${{ inputs.format }}"
+      run: node "${{ github.action_path }}/dist/cli.js" "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}" --format "${{ inputs.format }}"

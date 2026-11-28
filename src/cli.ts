@@ -32,9 +32,9 @@ Options:
   -v, --version             Show version number
 
 Examples:
-  npx skill-guard .
-  npx skill-guard --global
-  npx skill-guard ./skills --fail-on medium --format github
+  npx github:Sun-rise-dev/skill-guard .
+  npx github:Sun-rise-dev/skill-guard --global
+  npx github:Sun-rise-dev/skill-guard ./skills --fail-on medium --format github
 `;
 
 /** CLI 主执行函数 */
