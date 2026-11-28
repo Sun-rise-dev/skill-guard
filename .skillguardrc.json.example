@@ -1,0 +1,13 @@
+{
+  "ignoreRules": [],
+  "trustedDomains": [
+    "docs.yourcompany.internal",
+    "registry.npmjs.org"
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    "tests/fixtures"
+  ],
+  "failOn": "high"
+}

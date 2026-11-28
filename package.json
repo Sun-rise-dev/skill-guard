@@ -1,0 +1,52 @@
+{
+  "name": "skill-guard",
+  "version": "0.1.0",
+  "description": "Zero-dependency static security auditor and permission manifest generator for AI Agent Skills (SKILL.md), Cursor Rules, and MCP configurations.",
+  "type": "module",
+  "bin": {
+    "skill-guard": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "README_zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/parser.test.js dist-test/tests/rules.test.js dist-test/tests/scanner.test.js",
+    "lint": "tsc -p tsconfig.test.json --noEmit",
+    "prepublishOnly": "npm run lint && npm test && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sun-rise-dev/skill-guard.git"
+  },
+  "homepage": "https://github.com/Sun-rise-dev/skill-guard#readme",
+  "bugs": {
+    "url": "https://github.com/Sun-rise-dev/skill-guard/issues"
+  },
+  "keywords": [
+    "ai-agent",
+    "skill",
+    "mcp",
+    "security",
+    "linter",
+    "static-analysis",
+    "cursor",
+    "claude-code",
+    "audit"
+  ],
+  "author": "Sun-rise-dev",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

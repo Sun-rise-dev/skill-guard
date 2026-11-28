@@ -1,0 +1,24 @@
+name: 'skill-guard'
+description: 'Static security auditor and permission manifest generator for AI Agent Skills, Cursor Rules, and MCP configurations'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Target directory or file to scan'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Minimum severity to fail the workflow (info, low, medium, high, critical)'
+    required: false
+    default: 'high'
+  format:
+    description: 'Output format (text, json, github)'
+    required: false
+    default: 'github'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run skill-guard
+      shell: bash
+      run: npx --yes skill-guard "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}" --format "${{ inputs.format }}"

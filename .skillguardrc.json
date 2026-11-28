@@ -1,0 +1,9 @@
+{
+  "ignoreRules": [],
+  "trustedDomains": [],
+  "ignorePaths": [
+    "examples/risky-skill",
+    "dist-test"
+  ],
+  "failOn": "high"
+}
